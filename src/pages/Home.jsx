@@ -57,7 +57,7 @@ const projects = [
         },
         title: 'Remote Browser Isolation',
         imgUrl: 'remote-browser-isolation.png',
-        role: 'Frontend Developer',
+        role: 'Frontend Engineer, Security Engineer',
         description: 'Protects organizations from web and email-based malware by applying a Zero Trust security approach. This proactive strategy directs all web traffic through a cloud-based enterprise browser.',
         tags: [
             'C++',
@@ -76,7 +76,7 @@ const projects = [
         },
         title: 'Safety Industry',
         imgUrl: 'microservices.png',
-        role: 'Backend Developer',
+        role: 'Backend Engineer',
         description: 'Build and design a microservice system for real-time features to trigger an emergency alert whenever a user is in danger while visiting a location.',
         tags: [
             'Typescript',

@@ -8,19 +8,19 @@ const blogs = [
     {
         title: "Understanding Kafka: The Essential Guide for Modern Microservices",
         description: "It seems that many of you have heard about Kafka. Today, this article aims to help those who are curious about what Kafka is, as well as developers looking to learn more about this technology and how to apply it to their systems, particularly in microservice architectures. Let's get started!",
-        imageUrl: "src\\assets\\kafka.png",
+        imageUrl: "kafka.png",
         link: "https://medium.com/@thinhnguyen020301/understanding-kafka-the-essential-guide-for-modern-microservices-508522703dac"
     },
     {
         title: "What is the Event loop in javascript? How does it work? (Part 1)",
         description: "Today, I will talk about the event loop in the JavaScript programming language. The event loop is a powerful mechanism and a key factor that contributes to JavaScript’s popularity in both back-end and front-end development. Let's get started!",
-        imageUrl: "src\\assets\\event_loop.png",
+        imageUrl: "event_loop.png",
         link: "https://medium.com/@thinhnguyen020301/what-is-the-event-loop-in-javascript-how-does-it-work-part-1-7d3e53795e00"
     },
     {
         title: "Efficient Full-Text Search in Databases",
         description: "Full-text search enhances database querying by allowing users to search for words and phrases within text fields efficiently. This approach is widely used in applications requiring fast and accurate search capabilities, such as search engines, document management systems, and e-commerce platforms. Learn about indexing techniques, ranking algorithms, and how to implement full-text search in different databases.",
-        imageUrl: "src\\assets\\full_text_search.png",
+        imageUrl: "full_text_search.png",
         link: "https://www.notion.so/Full-text-search-1c2c7acb3c8e805ebcd9f7b1cee0acb1"
     },
 ]

@@ -56,7 +56,7 @@ const projects = [
             end: '4/2023'
         },
         title: 'Remote Browser Isolation',
-        imgUrl: 'src/assets/remote-browser-isolation.png',
+        imgUrl: 'remote-browser-isolation.png',
         role: 'Frontend Developer',
         description: 'Protects organizations from web and email-based malware by applying a Zero Trust security approach. This proactive strategy directs all web traffic through a cloud-based enterprise browser.',
         tags: [
@@ -75,7 +75,7 @@ const projects = [
             end: 'Present'
         },
         title: 'Safety Industry',
-        imgUrl: 'src/assets/microservices.png',
+        imgUrl: 'microservices.png',
         role: 'Backend Developer',
         description: 'Build and design a microservice system for real-time features to trigger an emergency alert whenever a user is in danger while visiting a location.',
         tags: [
@@ -127,7 +127,7 @@ function Home() {
                 <div className='basis-1/2 w-full h-full flex justify-center pt-6'>
                     <img
                         className="h-[300px] w-[300px] md:h-[400px] md:w-[400px] transition-transform duration-300 ease-in-out transform hover:scale-110 hover:shadow-2xl rounded-lg"
-                        src="src/assets/avatar.jfif"
+                        src="avatar.jfif"
                         alt="Avatar"
                     />
                 </div>

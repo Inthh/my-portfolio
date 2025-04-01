@@ -10,14 +10,14 @@ const products = [
         title: 'Dolphin Learning English',
         description: 'An app for learning English.',
         linkPage: "https://dolphin-learning.vercel.app",
-        imgUrl: 'src/assets/dolphin_learning.png', // Replace with actual image URLs
+        imgUrl: 'dolphin_learning.png', // Replace with actual image URLs
     },
     {
         id: 2,
         title: 'NFT Bookstore',
         description: 'A digital bookstore for NFT books.',
         linkPage: "http://nft-bookstore-k19.vercel.app",
-        imgUrl: 'src/assets/nft_bookstore.png',
+        imgUrl: 'nft_bookstore.png',
     }
 ];
 

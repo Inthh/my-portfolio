@@ -10,7 +10,7 @@ function Contact() {
         email: "thinhnguyen020301@gmail.com",
         phone: "0328043022",
         linkedIn: "https://www.linkedin.com/in/thinhnguyen-se/",
-        imageUrl: "src\\assets\\me_avatar.jpg" // Replace with your image URL
+        imageUrl: "me_avatar.jpg" // Replace with your image URL
     };
 
     return (

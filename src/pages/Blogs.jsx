@@ -16,7 +16,13 @@ const blogs = [
         description: "Today, I will talk about the event loop in the JavaScript programming language. The event loop is a powerful mechanism and a key factor that contributes to JavaScript’s popularity in both back-end and front-end development. Let's get started!",
         imageUrl: "src\\assets\\event_loop.png",
         link: "https://medium.com/@thinhnguyen020301/what-is-the-event-loop-in-javascript-how-does-it-work-part-1-7d3e53795e00"
-    }
+    },
+    {
+        title: "Efficient Full-Text Search in Databases",
+        description: "Full-text search enhances database querying by allowing users to search for words and phrases within text fields efficiently. This approach is widely used in applications requiring fast and accurate search capabilities, such as search engines, document management systems, and e-commerce platforms. Learn about indexing techniques, ranking algorithms, and how to implement full-text search in different databases.",
+        imageUrl: "src\\assets\\full_text_search.png",
+        link: "https://www.notion.so/Full-text-search-1c2c7acb3c8e805ebcd9f7b1cee0acb1"
+    },
 ]
 function Blogs() {
     return (

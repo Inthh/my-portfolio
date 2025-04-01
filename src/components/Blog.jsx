@@ -6,7 +6,7 @@ function Blog({ blog, isDark }) {
             href={blog.link}
             target="_blank"
             rel="noopener noreferrer"
-            className={`flex flex-col md:flex-row w-full max-w-[800px] ${isDark ? 'bg-[#0a192f]' : 'bg-[#e6f1ff]'} ${isDark ? 'hover:bg-[#112240]' : 'hover:bg-[#8892b0]'} hover:opacity-90 hover:cursor-pointer p-6 rounded-lg transition duration-300`}
+            className={`flex flex-col md:flex-row w-[300px] sm:w-[800px] max-w-[800px] ${isDark ? 'bg-[#0a192f]' : 'bg-[#e6f1ff]'} ${isDark ? 'hover:bg-[#112240]' : 'hover:bg-[#8892b0]'} hover:opacity-90 hover:cursor-pointer p-6 rounded-lg transition duration-300`}
         >
             <div className={`basis-1/3 text-lg font-semibold opacity-60 ${isDark ? 'text-[#e6f1ff]' : 'text-[#112240]'} p-2 border-r-2`}>
                 <img src={blog.imageUrl} alt="" className="w-full h-auto" />

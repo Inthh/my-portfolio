@@ -14,9 +14,9 @@ function Header() {
 
     return (
         <div className='flex justify-center mb-4 mt-4'>
-            <div className='flex flex-row gap-8 py-4 px-8 rounded-3xl bg-[#233554] text-lg font-medium text-[#64ffda]'>
+            <div className='flex flex-row justify-center w-[330px] sm:w-[450px] gap-4 sm:gap-8 py-4 px-4 sm:px-8 rounded-3xl bg-[#233554] text-base sm:text-lg font-medium text-[#64ffda]'>
                 <div 
-                    className={`hover:cursor-pointer border-b-2 transition-all duration-500 ${activeButton === 'work' ? 'border-[#64ffda]' : 'border-transparent'}`} 
+                    className={`hover:cursor-pointer border-b-2 transition-all duration-500 ${activeButton === '' || activeButton === 'work' ? 'border-[#64ffda]' : 'border-transparent'}`} 
                     onClick={() => handleButtonClick('work')}
                 >
                     Work <CodeIcon />

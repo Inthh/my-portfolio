@@ -4,6 +4,8 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import Experience from '../components/Experience.jsx';
 import Project from '../components/Project.jsx';
+import TaskAltIcon from '@mui/icons-material/TaskAlt';
+import TimelineIcon from '@mui/icons-material/Timeline';
 
 const expAndEduList = [
     {
@@ -11,11 +13,11 @@ const expAndEduList = [
         description: 'Graduated with honors (GPA: 3.7/4) in Computer Science from the University of Science, Vietnam National University, Ho Chi Minh City',
         boldText: 'GPA: 3.7/4',
         tags: [
-            'C++', 
-            'Javascript', 
-            'Python', 
-            'SQL', 
-            'ReactJs', 
+            'C++',
+            'Javascript',
+            'Python',
+            'SQL',
+            'ReactJs',
             'ExpressJs'
         ],
         date: {
@@ -28,16 +30,16 @@ const expAndEduList = [
         description: 'During my work, I engage in system design for microservices as a Backend developer, finding solutions for syncing data between service databases. Additionally, I contribute to optimizing databases to improve query performance and enhance system security. I have participated in designing and implementing various types of APIs, such as RESTful APIs and gRPC.',
         boldText: 'Backend developer',
         tags: [
-            'C++', 
-            'Javascript', 
-            'Python', 
-            'SQL', 
-            'ExpressJs', 
-            'MQTT', 
-            'Kafka', 
-            'Debezium', 
-            'Firebase', 
-            'Docker', 
+            'C++',
+            'Javascript',
+            'Python',
+            'SQL',
+            'ExpressJs',
+            'MQTT',
+            'Kafka',
+            'Debezium',
+            'Firebase',
+            'Docker',
             'AWS'
         ],
         date: {
@@ -95,7 +97,7 @@ function Home() {
         hidden: { opacity: 0, y: 80 },
         visible: { opacity: 1, y: 0, transition: { duration: 1, ease: "easeOut" } }
     };
-    
+
     return (
         <div className='w-screen min-h-screen flex flex-col gap-y-8 bg-[#0a192f]'>
             <div className='fixed top-0 left-0 w-full z-10'>
@@ -123,28 +125,32 @@ function Home() {
                     </div>
                 </div>
                 <div className='basis-1/2 w-full h-full flex justify-center pt-6'>
-                    <img 
-                        className="h-[300px] w-[300px] md:h-[400px] md:w-[400px] transition-transform duration-300 ease-in-out transform hover:scale-110 hover:shadow-2xl rounded-lg" 
-                        src="src/assets/avatar.jfif" 
-                        alt="Avatar" 
+                    <img
+                        className="h-[300px] w-[300px] md:h-[400px] md:w-[400px] transition-transform duration-300 ease-in-out transform hover:scale-110 hover:shadow-2xl rounded-lg"
+                        src="src/assets/avatar.jfif"
+                        alt="Avatar"
                     />
                 </div>
             </div>
             <div className='flex flex-col items-center mt-20 gap-y-6'>
-                <motion.div 
-                    initial="hidden" 
-                    whileInView="visible" 
-                    viewport={{ once: true }} 
-                    variants={fadeInUp} 
+                <motion.div
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true }}
+                    variants={fadeInUp}
                     className='flex flex-col items-center mt-20 gap-y-6'
                 >
                     <div className='text-3xl md:text-4xl font-bold text-[#a8b2d1]'>
-                        <p>Education and Experience</p>
+                        <h1 className="text-5xl font-extrabold text-center mb-16 text-[#e6f1ff] relative">
+                            <TimelineIcon className="inline-block mr-2 text-[#a8b2d1] text-6xl" />
+                            Education and Experience
+                            <span className="absolute inset-0 bg-gradient-to-r from-[#6a82fb] to-[#fc5c7d] opacity-30 rounded-lg blur-sm"></span>
+                        </h1>
                     </div>
                     <div className='flex flex-col gap-y-12 mt-12'>
                         {expAndEduList.map(expEdu => (
                             <motion.div key={expEdu.title} variants={fadeInUp}>
-                                <Experience 
+                                <Experience
                                     title={expEdu.title}
                                     description={expEdu.description}
                                     boldText={expEdu.boldText}
@@ -157,20 +163,24 @@ function Home() {
                 </motion.div>
             </div>
             <div className='flex flex-col items-center mt-20 gap-y-6'>
-                <motion.div 
-                    initial="hidden" 
-                    whileInView="visible" 
-                    viewport={{ once: true }} 
-                    variants={fadeInUp} 
+                <motion.div
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true }}
+                    variants={fadeInUp}
                     className='flex flex-col items-center mt-20 gap-y-6'
                 >
                     <div className='text-3xl md:text-4xl font-bold text-[#a8b2d1]'>
-                        <p>Projects</p>
+                        <h1 className="text-5xl font-extrabold text-center mb-16 text-[#e6f1ff] relative">
+                            <TaskAltIcon className="inline-block mr-2 text-[#a8b2d1] text-6xl" />
+                            Projects
+                            <span className="absolute inset-0 bg-gradient-to-r from-[#6a82fb] to-[#fc5c7d] opacity-30 rounded-lg blur-sm"></span>
+                        </h1>
                     </div>
                     <div className='flex flex-col gap-y-12 mt-12'>
                         {projects.map(project => (
                             <motion.div key={project.title} variants={fadeInUp}>
-                                <Project 
+                                <Project
                                     date={project.date}
                                     title={project.title}
                                     description={project.description}

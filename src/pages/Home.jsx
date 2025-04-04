@@ -4,8 +4,14 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import Experience from '../components/Experience.jsx';
 import Project from '../components/Project.jsx';
+import ComputerTable from '../components/ComputerTable.jsx';
+import CameraControl from '../components/CameraControl.jsx';
 import TaskAltIcon from '@mui/icons-material/TaskAlt';
 import TimelineIcon from '@mui/icons-material/Timeline';
+import { Canvas } from "@react-three/fiber";
+import { PerspectiveCamera } from "@react-three/drei";
+import { Suspense } from "react";
+import { useMediaQuery } from "@mui/material";
 
 const expAndEduList = [
     {
@@ -93,6 +99,8 @@ const projects = [
 ];
 
 function Home() {
+    const isMobile = useMediaQuery('(max-width:768px)');
+
     const fadeInUp = {
         hidden: { opacity: 0, y: 80 },
         visible: { opacity: 1, y: 0, transition: { duration: 1, ease: "easeOut" } }
@@ -103,9 +111,9 @@ function Home() {
             <div className='fixed top-0 left-0 w-full z-10'>
                 <Header />
             </div>
-            <div className='flex flex-col lg:flex-row h-[100%] mt-[180px]'>
-                <div className='basis-1/2 flex flex-col w-full h-full pl-4'>
-                    <div className='basis-1/2 flex px-6 items-center'>
+            <div className='flex flex-col h-[100%] mt-[180px]'>
+                <div className='flex flex-col justify-center items-center w-full h-full pl-4'>
+                    <div className='basis-1/2 flex p-6 w-full sm:w-[80%] justify-center'>
                         <div className='text-4xl md:text-6xl font-bold text-[#e6f1ff]'>
                             <p>
                                 Hi. I'm
@@ -118,21 +126,31 @@ function Home() {
                             </p>
                         </div>
                     </div>
-                    <div className='basis-1/2 mt-6'>
-                        <div className='text-[#8892b0] px-6 text-base md:text-lg font-light'>
+                    <div className='basis-1/2 w-full sm:w-[70%] md:w-[50%] flex justify-center mt-6'>
+                        <div className='text-[#8892b0] px-6 text-center text-base md:text-lg font-light'>
                             <p>I am a full-stack software engineer with 3 years of experience specializing in Node.js (JavaScript, TypeScript). I excel in backend development, APIs, databases, and system design, with experience in ReactJS, AWS, MQTT, Debezium and Kafka.</p>
                         </div>
                     </div>
                 </div>
-                <div className='basis-1/2 w-full h-full flex justify-center pt-6'>
-                    <img
+                <div className='h-[500px] sm:h-[700px] flex justify-center items-center pt-6'>
+                    {/* <img
                         className="h-[300px] w-[300px] md:h-[400px] md:w-[400px] transition-transform duration-300 ease-in-out transform hover:scale-110 hover:shadow-2xl rounded-lg"
                         src="avatar.jfif"
                         alt="Avatar"
-                    />
+                    /> */}
+                    <Canvas className="w-full h-full">
+                        <Suspense fallback={null}>
+                            <PerspectiveCamera makeDefault position={[0, 0, 30]} />
+                            <CameraControl isMobile={isMobile}>
+                                <ComputerTable rotation={[0.15, 0, 0]} scale={isMobile ? 0.08 : 0.09 } position={[0, -3.6, 0]} />
+                            </CameraControl>
+                            <ambientLight intensity={1.5}/>
+                            <directionalLight position={[10, 10, 20]} intensity={2.2}/>
+                        </Suspense>
+                    </Canvas>
                 </div>
             </div>
-            <div className='flex flex-col items-center mt-20 gap-y-6'>
+            <div className='flex flex-col items-center gap-y-6'>
                 <motion.div
                     initial="hidden"
                     whileInView="visible"

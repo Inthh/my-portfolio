@@ -1,4 +1,5 @@
 import React from 'react';
+import { formatTimestampToDate } from '../utils';
 
 function Blog({ blog, isDark }) {
     return (
@@ -18,6 +19,9 @@ function Blog({ blog, isDark }) {
                 <div className={`mt-2 font-light ${isDark ? 'text-[#8892b0]' : 'text-[#112240]'}`}>
                     <p>{blog.description}</p>
                 </div>
+                <p className={`mt-4 text-sm font-semibold ${isDark ? 'text-[#8892b0]' : 'text-[#112240]'}`}>
+                    Created date: <span className='font-light'>{formatTimestampToDate(blog.createdTime)}</span>
+                </p>
             </div>
         </a>
     );

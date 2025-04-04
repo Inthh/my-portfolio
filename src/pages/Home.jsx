@@ -6,6 +6,7 @@ import Experience from '../components/Experience.jsx';
 import Project from '../components/Project.jsx';
 import ComputerTable from '../components/ComputerTable.jsx';
 import CameraControl from '../components/CameraControl.jsx';
+import CanvasLoader from '../components/CanvasLoader.jsx';
 import TaskAltIcon from '@mui/icons-material/TaskAlt';
 import TimelineIcon from '@mui/icons-material/Timeline';
 import { Canvas } from "@react-three/fiber";
@@ -139,7 +140,7 @@ function Home() {
                         alt="Avatar"
                     /> */}
                     <Canvas className="w-full h-full">
-                        <Suspense fallback={null}>
+                        <Suspense fallback={<CanvasLoader />}>
                             <PerspectiveCamera makeDefault position={[0, 0, 30]} />
                             <CameraControl isMobile={isMobile}>
                                 <ComputerTable rotation={[0.15, 0, 0]} scale={isMobile ? 0.08 : 0.09 } position={[0, -3.6, 0]} />

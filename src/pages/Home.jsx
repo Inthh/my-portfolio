@@ -73,7 +73,7 @@ const projects = [
             'CSS3',
             'Chromium',
             'Websockets',
-            'Canva Web API'
+            'Canvas Web API'
         ]
     },
     {

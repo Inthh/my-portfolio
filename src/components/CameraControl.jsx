@@ -20,8 +20,8 @@ function CameraControl({ children, isMobile }) {
             easing.dampE(
                 groupRef.current.rotation,
                 [
-                    -state.pointer.y / 5, // Vertical rotation
-                    -state.pointer.x / 5, // Horizontal rotation
+                    -state.pointer.y / 4, // Vertical rotation
+                    state.pointer.x / 4, // Horizontal rotation
                     0
                 ],
                 0.25, // Damping strength

@@ -115,14 +115,14 @@ function Home() {
             <div className='flex flex-col h-[100%] mt-[180px]'>
                 <div className='flex flex-col justify-center items-center w-full h-full pl-4'>
                     <div className='basis-1/2 flex p-6 w-full sm:w-[80%] justify-center'>
-                        <div className='text-4xl md:text-6xl font-bold text-[#e6f1ff]'>
+                        <div className='text-3xl sm:text-4xl md:text-6xl font-bold text-[#e6f1ff]'>
                             <p>
                                 Hi. I'm
                                 <span className='text-[#a8b2d1]'>
                                     <TypewriterText text=" Thinh Nguyen." speed={100} />
                                 </span>
                             </p>
-                            <p>
+                            <p className="text-center">
                                 <TypewriterText text="A Software engineer." speed={100} delay={1800} />
                             </p>
                         </div>

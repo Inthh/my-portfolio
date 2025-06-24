@@ -17,8 +17,8 @@ import { useMediaQuery } from "@mui/material";
 const expAndEduList = [
     {
         title: 'VNUHCM - University of Science',
-        description: 'Graduated with honors (GPA: 3.7/4) in Computer Science from the University of Science, Vietnam National University, Ho Chi Minh City',
-        boldText: 'GPA: 3.7/4',
+        description: 'Graduated with honors (GPA: 3.5/4) in Computer Science from the University of Science, Vietnam National University, Ho Chi Minh City',
+        boldText: 'GPA: 3.5/4',
         tags: [
             'C++',
             'Javascript',

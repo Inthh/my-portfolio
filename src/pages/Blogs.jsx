@@ -6,11 +6,18 @@ import Blog from '../components/Blog';
 
 const blogs = [
     {
+        title: "What is the difference between Rest API and gRPC?",
+        description: "Explains key differences between REST and gRPC in protocol, data format, and speed.",
+        imageUrl: "grpc_vs_rest.webp",
+        createdTime: 1750762757,
+        link: "https://glossy-vinyl-b40.notion.site/What-is-the-difference-between-Rest-API-and-gRPC-1ccc7acb3c8e80618b04f99e2cf08f8f"
+    },
+    {
         title: "Efficient Full-Text Search in Databases",
         description: "Full-text search enhances database querying by allowing users to search for words and phrases within text fields efficiently. This approach is widely used in applications requiring fast and accurate search capabilities, such as search engines, document management systems, and e-commerce platforms. Learn about indexing techniques, ranking algorithms, and how to implement full-text search in different databases.",
         imageUrl: "full_text_search.png",
         createdTime: 1742860800,
-        link: "https://www.notion.so/Full-text-search-1c2c7acb3c8e805ebcd9f7b1cee0acb1"
+        link: "https://glossy-vinyl-b40.notion.site/Full-text-search-1c2c7acb3c8e805ebcd9f7b1cee0acb1?pvs=74"
     },
     {
         title: "What is the Event loop in javascript? How does it work? (Part 1)",

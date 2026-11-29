@@ -1,26 +1,22 @@
-import React from 'react';
-import CopyrightIcon from '@mui/icons-material/Copyright';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import GitHubIcon from '@mui/icons-material/GitHub';
+import GitHub from '@mui/icons-material/GitHub';
+import LinkedIn from '@mui/icons-material/LinkedIn';
+import { Link } from 'react-router-dom';
+import { contact, profile } from '../content';
 
-function Footer() {
+export default function Footer() {
     return (
-        <div className='flex mb-4 mt-4 bg-[#233554] h-[100%]'>
-            <div className='basis-1/2 flex justify-center items-center'>
-                <p className='text-sm font-medium italic text-[#e6f1ff]'>
-                    <CopyrightIcon /> 2025 - Thinh Nguyen
-                </p>
-            </div>
-            <div className='basis-1/2 flex flex-row gap-4 justify-center items-center'>
-                <div>
-                    <a href="https://www.linkedin.com/in/thinhnguyen-se/" target="_blank"> <LinkedInIcon className='text-blue-600' fontSize='large' /> </a>
-                </div>
-                <div>
-                    <a href="https://github.com/Inthh" target="_blank"> <GitHubIcon fontSize='large'/> </a>
+        <footer className="site-footer">
+            <div className="wrap footer-inner">
+                <Link to="/" className="brand" aria-label={`${profile.name} home`}>
+                    <span className="brand-symbol" aria-hidden="true"><span /></span>
+                    <span>{profile.givenName}<span className="brand-dot">.</span></span>
+                </Link>
+                <p>© 2025 {profile.name}</p>
+                <div className="social-links">
+                    <a href={contact.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GitHub /></a>
+                    <a href={contact.linkedIn} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedIn /></a>
                 </div>
             </div>
-        </div>
+        </footer>
     );
 }
-
-export default Footer;

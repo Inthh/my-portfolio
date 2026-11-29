@@ -1,222 +1,107 @@
-import { motion } from "framer-motion";
-import TypewriterText from '../components/TypewriterText.jsx';
-import Header from '../components/Header.jsx';
-import Footer from '../components/Footer.jsx';
-import Experience from '../components/Experience.jsx';
-import Project from '../components/Project.jsx';
-import ComputerTable from '../components/ComputerTable.jsx';
-import CameraControl from '../components/CameraControl.jsx';
-import CanvasLoader from '../components/CanvasLoader.jsx';
-import TaskAltIcon from '@mui/icons-material/TaskAlt';
-import TimelineIcon from '@mui/icons-material/Timeline';
-import { Canvas } from "@react-three/fiber";
-import { PerspectiveCamera } from "@react-three/drei";
-import { Suspense } from "react";
-import { useMediaQuery } from "@mui/material";
+import { lazy, Suspense, useState } from 'react';
+import { Link } from 'react-router-dom';
+import AccountTreeOutlined from '@mui/icons-material/AccountTreeOutlined';
+import HubOutlined from '@mui/icons-material/HubOutlined';
+import StorageOutlined from '@mui/icons-material/StorageOutlined';
+import { contact, experience, profile, projects, services } from '../content';
+import Experience from '../components/Experience';
+import Expertise from '../components/Expertise';
+import Hero from '../components/Hero';
+import { MagneticContent, Reveal } from '../components/Interaction';
+import Project from '../components/Project';
+import SectionHeading from '../components/SectionHeading';
 
-const expAndEduList = [
-    {
-        title: 'VNUHCM - University of Science',
-        description: 'Graduated with honors (GPA: 3.5/4) in Computer Science from the University of Science, Vietnam National University, Ho Chi Minh City',
-        boldText: 'GPA: 3.5/4',
-        tags: [
-            'C++',
-            'Javascript',
-            'Python',
-            'SQL',
-            'ReactJs',
-            'ExpressJs'
-        ],
-        date: {
-            start: '9/2019',
-            end: '9/2023'
-        }
-    },
-    {
-        title: 'Mid-Level Developer at TMA Solutions',
-        description: 'During my work, I engage in system design for microservices as a Backend developer, finding solutions for syncing data between service databases. Additionally, I contribute to optimizing databases to improve query performance and enhance system security. I have participated in designing and implementing various types of APIs, such as RESTful APIs and gRPC.',
-        boldText: 'Backend developer',
-        tags: [
-            'C++',
-            'Javascript',
-            'Python',
-            'SQL',
-            'ExpressJs',
-            'MQTT',
-            'Kafka',
-            'Debezium',
-            'Firebase',
-            'Docker',
-            'AWS'
-        ],
-        date: {
-            start: '7/2022',
-            end: 'Present'
-        }
-    }
-];
+const DeskViewer = lazy(() => import('../components/DeskViewer'));
+const serviceIcons = [AccountTreeOutlined, HubOutlined, StorageOutlined];
 
-const projects = [
-    {
-        date: {
-            start: '7/2022',
-            end: '4/2023'
-        },
-        title: 'Remote Browser Isolation',
-        imgUrl: 'remote-browser-isolation.png',
-        role: 'Frontend Engineer, Security Engineer',
-        description: 'Protects organizations from web and email-based malware by applying a Zero Trust security approach. This proactive strategy directs all web traffic through a cloud-based enterprise browser.',
-        tags: [
-            'C++',
-            'Javascript',
-            'HTML5',
-            'CSS3',
-            'Chromium',
-            'Websockets',
-            'Canvas Web API'
-        ]
-    },
-    {
-        date: {
-            start: '4/2023',
-            end: 'Present'
-        },
-        title: 'Safety Industry',
-        imgUrl: 'microservices.png',
-        role: 'Backend Engineer',
-        description: 'Build and design a microservice system for real-time features to trigger an emergency alert whenever a user is in danger while visiting a location.',
-        tags: [
-            'Typescript',
-            'Python',
-            'Kafka',
-            'MQTT',
-            'MySQL',
-            'REST API',
-            'gRPC',
-            'ExpressJs',
-            'Docker'
-        ]
-    }
-];
-
-function Home() {
-    const isMobile = useMediaQuery('(max-width:768px)');
-
-    const fadeInUp = {
-        hidden: { opacity: 0, y: 80 },
-        visible: { opacity: 1, y: 0, transition: { duration: 1, ease: "easeOut" } }
-    };
+export default function Home() {
+    const [deskOpen, setDeskOpen] = useState(false);
 
     return (
-        <div className='w-screen min-h-screen flex flex-col gap-y-8 bg-[#0a192f]'>
-            <div className='fixed top-0 left-0 w-full z-10'>
-                <Header />
-            </div>
-            <div className='flex flex-col h-[100%] mt-[180px]'>
-                <div className='flex flex-col justify-center items-center w-full h-full pl-4'>
-                    <div className='basis-1/2 flex p-6 w-full sm:w-[80%] justify-center'>
-                        <div className='text-3xl sm:text-4xl md:text-6xl font-bold text-[#e6f1ff]'>
-                            <p>
-                                Hi. I'm
-                                <span className='text-[#a8b2d1]'>
-                                    <TypewriterText text=" Thinh Nguyen." speed={100} />
-                                </span>
-                            </p>
-                            <p className="text-center">
-                                <TypewriterText text="A Software engineer." speed={100} delay={1800} />
-                            </p>
-                        </div>
-                    </div>
-                    <div className='basis-1/2 w-full sm:w-[70%] md:w-[50%] flex justify-center mt-6'>
-                        <div className='text-[#8892b0] px-6 text-center text-base md:text-lg font-light'>
-                            <p>I am a full-stack software engineer with 3 years of experience specializing in Node.js (JavaScript, TypeScript). I excel in backend development, APIs, databases, and system design, with experience in ReactJS, AWS, MQTT, Debezium and Kafka.</p>
-                        </div>
-                    </div>
+        <>
+            <Hero />
+
+            <section id="work" className="section section-work wrap" aria-labelledby="work-heading">
+                <Reveal className="section-header">
+                    <SectionHeading label="Portfolio" title="Selected work" description="Enterprise data platforms, browser security, and real-time safety systems I’ve helped build." id="work-heading" />
+                    <Link to="/products" className="button button-secondary">View products</Link>
+                </Reveal>
+                <div className="project-list">
+                    {projects.map((project) => <Project key={project.title} project={project} />)}
                 </div>
-                <div className='h-[500px] sm:h-[700px] flex justify-center items-center pt-6'>
-                    {/* <img
-                        className="h-[300px] w-[300px] md:h-[400px] md:w-[400px] transition-transform duration-300 ease-in-out transform hover:scale-110 hover:shadow-2xl rounded-lg"
-                        src="avatar.jfif"
-                        alt="Avatar"
-                    /> */}
-                    <Canvas className="w-full h-full">
-                        <Suspense fallback={<CanvasLoader />}>
-                            <PerspectiveCamera makeDefault position={[0, 0, 30]} />
-                            <CameraControl isMobile={isMobile}>
-                                <ComputerTable rotation={[0.15, 0, 0]} scale={isMobile ? 0.08 : 0.09 } position={[0, -3.6, 0]} />
-                            </CameraControl>
-                            <ambientLight intensity={1.5}/>
-                            <directionalLight position={[10, 10, 20]} intensity={2.2}/>
-                        </Suspense>
-                    </Canvas>
+            </section>
+
+            <section id="about" className="section section-about" aria-labelledby="about-heading">
+                <div className="wrap">
+                    <Reveal className="about-layout">
+                        <div className="about-portrait">
+                            <img src={contact.imageUrl} alt={profile.name} width="512" height="680" loading="lazy" decoding="async" />
+                        </div>
+                        <div className="about-copy">
+                            <SectionHeading label="About me" title={`Hi, I’m ${profile.givenName}.`} id="about-heading" />
+                            {profile.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                            <div className="inline-links">
+                                <Link to="/#experience">Experience &amp; education</Link>
+                                <a href={contact.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+                            </div>
+                        </div>
+                    </Reveal>
+                    <details className="workstation" onToggle={(event) => setDeskOpen(event.currentTarget.open)}>
+                        <summary>Interactive 3D workstation</summary>
+                        {deskOpen && (
+                            <Suspense fallback={<p className="desk-status" role="status">Loading the 3D workstation…</p>}>
+                                <DeskViewer />
+                            </Suspense>
+                        )}
+                    </details>
                 </div>
-            </div>
-            <div className='flex flex-col items-center gap-y-6'>
-                <motion.div
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={fadeInUp}
-                    className='flex flex-col items-center mt-20 gap-y-6'
-                >
-                    <div className='text-3xl md:text-4xl font-bold text-[#a8b2d1]'>
-                        <h1 className="text-5xl font-extrabold text-center mb-16 text-[#e6f1ff] relative">
-                            <TimelineIcon className="inline-block mr-2 text-[#a8b2d1] text-6xl" />
-                            Education and Experience
-                            <span className="absolute inset-0 bg-gradient-to-r from-[#6a82fb] to-[#fc5c7d] opacity-30 rounded-lg blur-sm"></span>
-                        </h1>
+            </section>
+
+            <section id="skills" className="section wrap" aria-labelledby="skills-heading">
+                <Reveal>
+                    <SectionHeading label="Technical toolkit" title="Skills & expertise" id="skills-heading" />
+                </Reveal>
+                <Expertise />
+            </section>
+
+            <section id="experience" className="section section-experience" aria-labelledby="experience-heading">
+                <div className="wrap">
+                    <Reveal>
+                        <SectionHeading label="Career path" title="Experience & education" id="experience-heading" />
+                    </Reveal>
+                    <ol className="timeline">
+                        {[...experience].reverse().map((entry) => <Experience key={entry.title} entry={entry} />)}
+                    </ol>
+                </div>
+            </section>
+
+            <section id="services" className="section wrap" aria-labelledby="services-heading">
+                <Reveal>
+                    <SectionHeading label="Services" title="How I can help" id="services-heading" />
+                </Reveal>
+                <div className="service-grid">
+                    {services.map(({ title, description }, index) => {
+                        const Icon = serviceIcons[index];
+                        return (
+                            <Reveal as="article" className="service-card" key={title}>
+                                <div className="service-icon"><Icon /></div>
+                                <h3>{title}</h3>
+                                <p>{description}</p>
+                            </Reveal>
+                        );
+                    })}
+                </div>
+            </section>
+
+            <section id="contact" className="section section-contact wrap" aria-labelledby="home-contact-heading">
+                <Reveal className="contact-banner">
+                    <SectionHeading label="Contact" title="Let’s build something." description="Have a project in mind? I’d like to hear about it." id="home-contact-heading" />
+                    <div className="contact-actions">
+                        <a className="button button-primary" href={'mailto:' + contact.email}><MagneticContent>Email me</MagneticContent></a>
+                        <Link className="button button-secondary" to="/contact">All contact details</Link>
                     </div>
-                    <div className='flex flex-col gap-y-12 mt-12'>
-                        {expAndEduList.map(expEdu => (
-                            <motion.div key={expEdu.title} variants={fadeInUp}>
-                                <Experience
-                                    title={expEdu.title}
-                                    description={expEdu.description}
-                                    boldText={expEdu.boldText}
-                                    tags={expEdu.tags}
-                                    date={expEdu.date}
-                                />
-                            </motion.div>
-                        ))}
-                    </div>
-                </motion.div>
-            </div>
-            <div className='flex flex-col items-center mt-20 gap-y-6'>
-                <motion.div
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={fadeInUp}
-                    className='flex flex-col items-center mt-20 gap-y-6'
-                >
-                    <div className='text-3xl md:text-4xl font-bold text-[#a8b2d1]'>
-                        <h1 className="text-5xl font-extrabold text-center mb-16 text-[#e6f1ff] relative">
-                            <TaskAltIcon className="inline-block mr-2 text-[#a8b2d1] text-6xl" />
-                            Projects
-                            <span className="absolute inset-0 bg-gradient-to-r from-[#6a82fb] to-[#fc5c7d] opacity-30 rounded-lg blur-sm"></span>
-                        </h1>
-                    </div>
-                    <div className='flex flex-col gap-y-12 mt-12'>
-                        {projects.map(project => (
-                            <motion.div key={project.title} variants={fadeInUp}>
-                                <Project
-                                    date={project.date}
-                                    title={project.title}
-                                    description={project.description}
-                                    role={project.role}
-                                    imgUrl={project.imgUrl}
-                                    tags={project.tags}
-                                />
-                            </motion.div>
-                        ))}
-                    </div>
-                </motion.div>
-            </div>
-            <div className='h-[120px]'>
-                <Footer />
-            </div>
-        </div>
+                </Reveal>
+            </section>
+        </>
     );
 }
-
-export default Home;

@@ -1,26 +1,20 @@
-import { Outlet, createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter } from 'react-router-dom';
+import SiteLayout from '../components/SiteLayout';
+import Home from '../pages/Home';
+import Products from '../pages/Products';
+import Blogs from '../pages/Blogs';
+import Contact from '../pages/Contact';
 
-import Home from "../pages/Home"
-import Products from "../pages/Products"
-import Blogs from "../pages/Blogs"
-import Contact from "../pages/Contact"
-
-// eslint-disable-next-line react-refresh/only-export-components
-export default createBrowserRouter([
+const router = createBrowserRouter([
     {
-        path: "/",
-        element: <Home />,
+        element: <SiteLayout />,
+        children: [
+            { index: true, element: <Home /> },
+            { path: 'products', element: <Products /> },
+            { path: 'blogs', element: <Blogs /> },
+            { path: 'contact', element: <Contact /> },
+        ],
     },
-    {
-        path: "/products",
-        element: <Products />,
-    },
-    {
-        path: "/blogs",
-        element: <Blogs />,
-    },
-    {
-        path: "/contact",
-        element: <Contact />,
-    }
 ]);
+
+export default router;

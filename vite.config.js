@@ -8,4 +8,12 @@ export default defineConfig({
     react(),
     tailwindcss()
   ],
+  optimizeDeps: {
+    include: [
+      '@react-three/fiber',
+      'three/addons/loaders/GLTFLoader.js',
+      '@mui/material/useMediaQuery',
+      'maath',
+    ],
+  },
 })

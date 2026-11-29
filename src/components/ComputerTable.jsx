@@ -6,11 +6,13 @@ Source: https://sketchfab.com/3d-models/low-poly-computer-desk-646ed84ecd9d40089
 Title: Low Poly Computer Desk
 */
 
-import React, { useRef } from 'react'
-import { useGLTF } from '@react-three/drei'
+import { useEffect } from 'react'
+import { useLoader } from '@react-three/fiber'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 
-const ComputerTable = (props) => {
-  const { nodes, materials } = useGLTF('/models/computer_table.glb')
+const ComputerTable = ({ onReady, ...props }) => {
+  const { nodes, materials } = useLoader(GLTFLoader, '/models/computer_table.glb')
+  useEffect(onReady, [onReady])
   return (
     <group {...props} dispose={null}>
         <mesh
@@ -198,6 +200,5 @@ const ComputerTable = (props) => {
   )
 }
 
-useGLTF.preload('/models/computer_table.glb')
 
 export default ComputerTable;
